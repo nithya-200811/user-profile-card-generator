@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Profile Card Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;background:#f0f2f5;margin:0;padding:20px}
+.container{max-width:900px;margin:auto}
+h1{text-align:center}
+.form-box{background:white;padding:20px;border-radius:15px;box-shadow:0 2px 10px #ccc;margin-bottom:25px}
+input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box;font-size:15px}
+button{background:#6C5CE7;color:white;border:none;padding:13px;width:100%;border-radius:8px;font-size:16px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 2px 10px #ccc;text-align:center;padding-bottom:15px}
+.card img{width:100%;height:220px;object-fit:cover}
+.card h2{margin:10px 0 5px}
+.role{color:#6C5CE7;font-weight:bold;margin:0}
+.bio{padding:0 15px;color:#555}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>✨ Profile Card Generator</h1>
+<div class="form-box">
+<form method="POST">
+<input type="text" name="name" placeholder="Enter Your Name" required>
+<input type="text" name="role" placeholder="Enter Role - Ex: Developer, Student" required>
+<input type="text" name="image" placeholder="Paste Image URL (optional)">
+<textarea name="bio" placeholder="Write your Bio..." rows="3" required></textarea>
+<button type="submit">Generate Card 🚀</button>
+</form>
+</div>
+
+<div class="cards">
+{% for p in profiles %}
+<div class="card">
+<img src="{{ p.image }}">
+<h2>{{ p.name }}</h2>
+<p class="role">{{ p.role }}</p>
+<p class="bio">{{ p.bio }}</p>
+</div>
+{% endfor %}
+</div>
+</div>
+</body>
+</html>
